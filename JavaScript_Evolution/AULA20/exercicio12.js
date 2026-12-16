@@ -1,5 +1,5 @@
 const entrada = require("readline-sync");
-console.log("===========Lista de compras===============");
+
 const produtos = [];
 
 function adicionarProduto() {
@@ -19,7 +19,7 @@ function listarProdutos() {
         return;
     }
 
-    console.log("Produtos que estao ma lista:");
+    console.log("Produtos na lista:");
     produtos.forEach((produto, indice) => {
         console.log(`${indice + 1} - ${produto}`);
     });
@@ -41,22 +41,17 @@ function pesquisarProduto() {
 let opcao;
 do {
     console.log("\n1 - Adicionar | 2 - Listar | 3 - Pesquisar | 0 - Sair");
-    opcao = entrada.questionInt("Escolha uma dessas opcoes: ");
+    opcao = entrada.questionInt("Escolha uma opcao: ");
 
-    switch (opcao) {
-        case 1:
-            adicionarProduto();
-            break;
-        case 2:
-            listarProdutos();
-            break;
-        case 3:
-            pesquisarProduto();
-            break;
-        case 0:
-            console.log("Saindo da lista de compras.");
-            break;
-        default:
-            console.log("Opcao nao encontrada.");
+    if (opcao === 1) {
+        adicionarProduto();
+    } else if (opcao === 2) {
+        listarProdutos();
+    } else if (opcao === 3) {
+        pesquisarProduto();
+    } else if (opcao === 0) {
+        console.log("Saindo da lista de compras.");
+    } else {
+        console.log("Opcao invalida.");
     }
 } while (opcao !== 0);

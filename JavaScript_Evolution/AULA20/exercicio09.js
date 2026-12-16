@@ -19,8 +19,8 @@ function dividir(a, b) {
     return a / b;
 }
 
-const numero1 = entrada.questionFloat("Digite o primeiro numero: ");
-const numero2 = entrada.questionFloat("Digite o segundo numero: ");
+const nm1 = entrada.questionFloat("Digite o primeiro numero: ");
+const nm2 = entrada.questionFloat("Digite o segundo numero: ");
 
 console.log("\nEscolha uma operacao:");
 console.log("1 - Somar");
@@ -30,25 +30,19 @@ console.log("4 - Dividir");
 
 const opcao = entrada.questionInt("Opcao: ");
 
-switch (opcao) {
-    case 1:
-        console.log(`Resultado: ${somar(numero1, numero2)}`);
-        break;
-    case 2:
-        console.log(`Resultado: ${subtrair(numero1, numero2)}`);
-        break;
-    case 3:
-        console.log(`Resultado: ${multiplicar(numero1, numero2)}`);
-        break;
-    case 4: {
-        const resultado = dividir(numero1, numero2);
-        if (resultado === null) {
-            console.log("Nao e possivel dividir por zero.");
-        } else {
-            console.log(`Resultado: ${resultado}`);
-        }
-        break;
+if (opcao === 1) {
+    console.log(`Resultado: ${somar(nm1, nm2)}`);
+} else if (opcao === 2) {
+    console.log(`Resultado: ${subtrair(nm1, nm2)}`);
+} else if (opcao === 3) {
+    console.log(`Resultado: ${multiplicar(nm1, nm2)}`);
+} else if (opcao === 4) {
+    const resultado = dividir(nm1, nm2);
+    if (resultado === null) {
+        console.log("Nao e possivel dividir por zero.");
+    } else {
+        console.log(`Resultado: ${resultado}`);
     }
-    default:
-        console.log("Opcao invalida.");
+} else {
+    console.log("Opcao invalida.");
 }

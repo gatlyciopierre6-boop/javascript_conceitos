@@ -1,5 +1,5 @@
 const entrada = require("readline-sync");
-console.log("===========Loja de tecnologia============")
+
 const valorCompra = entrada.questionFloat("Digite o valor da compra: R$ ");
 
 let percentualDesconto;

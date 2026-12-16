@@ -1,17 +1,18 @@
 const entrada = require("readline-sync");
-console.log("=========Meu primeiro objeto============");
 
-const nome_produto = entrada.question("digite o nome do produto: ");
-const preco_produto = entrada.questionFloat("digite o preco do produto: ");
-const quantidade_produto = entrada.questionInt("digite a quantidade comprada do produto: ")
+const nome = entrada.question("Nome do produto: ");
+const preco = entrada.questionFloat("Preco do produto: R$ ");
+const quantidade = entrada.questionInt("Quantidade em estoque: ");
 
-const total = preco_produto * quantidade_produto;
+const produto = {
+    id: 1,
+    nome,
+    preco,
+    quantidade,
+};
 
- estoque (
-    nome_produto,
-    preco_produto,
-    quantidade_produto,
-    total
-);
-   
-console.log (estoque)
+const valorEstoque = produto.preco * produto.quantidade;
+
+console.log("\nDados do produto:");
+console.log(`{ id: ${produto.id}, nome: "${produto.nome}", preco: ${produto.preco.toFixed(2)}, quantidade: ${produto.quantidade} }`);
+console.log(`Valor em estoque: R$ ${valorEstoque.toFixed(2)}`);
